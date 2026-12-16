@@ -1,49 +1,412 @@
-
-body{
-  font-family:Arial;
-  margin:0;
-  background:#f4f4f4;
-  color:#333
+/* ========== BASE ========== */
+*{
+  box-sizing:border-box;
 }
 
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  margin:0;
+  background:#f4f4f4;
+  color:#333;
+  line-height:1.6;
+}
+
+img{
+  max-width:100%;
+}
+
+section{
+  padding:50px 20px;
+  max-width:1000px;
+  margin:auto;
+}
+
+section h2{
+  text-align:center;
+  margin-top:0;
+}
+
+.centre{
+  text-align:center;
+}
+
+.petit{
+  font-size:14px;
+}
+
+/* ========== MENU ========== */
+.menu{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:white;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.menu .logo{
+  font-weight:bold;
+  font-size:20px;
+  color:#1e90ff;
+  text-decoration:none;
+}
+
+.menu-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 16px;
+}
+
+.menu-links a{
+  color:#333;
+  text-decoration:none;
+  font-size:15px;
+}
+
+.menu-links a:hover{
+  color:#1e90ff;
+}
+
+/* ========== HEADER ========== */
 header{
-  background:#1e90ff;
+  background:linear-gradient(135deg, #1e90ff, #0a5ec7);
   color:white;
-  padding:40px;
-  text-align:center
+  padding:50px 20px;
+  text-align:center;
 }
 
 header h1{
-  margin:0;
+  margin:15px 0 5px;
+  font-size:36px;
 }
-    
+
+header p{
+  margin:5px 0;
+}
+
+.accroche{
+  max-width:550px;
+  margin:15px auto !important;
+  opacity:0.95;
+}
+
+.photo{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid white;
+}
+
+.header-btns{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+
+/* ========== BOUTONS ========== */
 .btn{
+  display:inline-block;
   background:white;
   color:#1e90ff;
   padding:12px 25px;
   border-radius:5px;
   text-decoration:none;
-  font-weight:bold
+  font-weight:bold;
+  transition:transform 0.2s, box-shadow 0.2s;
 }
 
-section{
-  padding:40px;
-  max-width:900px;
-  margin:auto;
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
 }
 
-.projet{
+.btn-outline{
+  background:transparent;
+  color:white;
+  border:2px solid white;
+}
+
+.btn-jaune{
+  background:#ffc107;
+  color:#333;
+  margin-top:10px;
+}
+
+.btn-vert{
+  background:#25d366;
+  color:white;
+}
+
+/* ========== CHIFFRES ========== */
+.chiffres{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px 50px;
   background:white;
-  padding:20px;
-  margin:20px 0;
-  border-radius:10px;
-  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  padding:25px 20px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.08);
 }
+
+.chiffres div{
+  text-align:center;
+}
+
+.chiffres b{
+  display:block;
+  font-size:28px;
+  color:#1e90ff;
+}
+
+.chiffres span{
+  font-size:14px;
+}
+
+/* ========== GRILLES ========== */
+.grille{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.grille-projets{
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ========== CARTES ========== */
+.carte{
+  background:white;
+  padding:25px 20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.carte h3{
+  margin:10px 0;
+}
+
+.icone{
+  font-size:40px;
+}
+
+/* CARTES PROJETS STYLE BANNIERE */
+.projet, .card{
+  background:white;
+  border-radius:10px;
+  padding:0;
+  margin:0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+
+.projet:hover{
+  transform:translateY(-4px);
+  box-shadow:0 6px 16px rgba(0,0,0,0.15);
+}
+
+.projet img, .card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+
+.projet h3, .projet p, .projet a{
+  padding:15px 15px 5px 15px;
+  margin:0;
+}
+
 .projet a{
+  display:inline-block;
+  padding-bottom:15px;
   color:#1e90ff;
   font-weight:bold;
 }
 
+/* Vignettes pour projets sans photo */
+.vignette{
+  height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+}
+
+.vignette-bleu{ background:linear-gradient(135deg, #1e90ff, #6cb9ff); }
+.vignette-orange{ background:linear-gradient(135deg, #ff9800, #ffc56b); }
+.vignette-rose{ background:linear-gradient(135deg, #ff1ea9, #ff8fd2); }
+
+/* ========== TARIFS ========== */
+.pack{
+  padding-bottom:10px;
+}
+
+.pack .prix{
+  text-align:center;
+  padding:0 15px;
+  margin:5px 0;
+}
+
+.pack-bleu{ border-top:4px solid #1e90ff; }
+.pack-bleu .prix{ color:#1e90ff; }
+
+.pack-orange{ border-top:4px solid #ff9800; }
+.pack-orange .prix{ color:#ff9800; }
+
+.pack-vert{ border-top:4px solid #4caf50; }
+.pack-vert .prix{ color:#4caf50; }
+
+.pack-rose{ border-top:4px solid #ff1ea9; }
+.pack-rose .prix{ color:#ff1ea9; }
+
+.sous-titre{
+  margin-top:60px;
+}
+
+/* ========== BLOCS INFO ========== */
+.bloc{
+  padding:20px;
+  margin-top:25px;
+  border-radius:8px;
+  text-align:center;
+}
+
+.bloc h3{
+  margin-top:0;
+}
+
+.bloc-jaune{
+  background:#fff3cd;
+  border-left:5px solid #ffc107;
+}
+
+.bloc-vert{
+  background:#e8f5e9;
+  border-left:5px solid #4caf50;
+}
+
+/* ========== COMPETENCES ========== */
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+.tags span{
+  background:#1e90ff;
+  color:white;
+  padding:8px 16px;
+  border-radius:20px;
+  font-size:14px;
+}
+
+/* ========== PROCESSUS ========== */
+.etapes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.etape{
+  background:white;
+  padding:25px 20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.etape h3{
+  margin:10px 0 5px;
+  font-size:17px;
+}
+
+.etape p{
+  margin:0;
+  font-size:14px;
+}
+
+.num{
+  display:inline-block;
+  width:40px;
+  height:40px;
+  line-height:40px;
+  border-radius:50%;
+  background:#1e90ff;
+  color:white;
+  font-weight:bold;
+  font-size:18px;
+}
+
+/* ========== AVIS ========== */
+.fond-bleu{
+  max-width:none;
+  background:#e6f3ff;
+}
+
+.fond-bleu h2,
+.fond-bleu .grille{
+  max-width:1000px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.avis p{
+  padding-bottom:10px;
+}
+
+/* ========== FAQ ========== */
+details{
+  background:white;
+  border-radius:8px;
+  padding:15px 20px;
+  margin-bottom:12px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.08);
+}
+
+summary{
+  cursor:pointer;
+  font-weight:bold;
+}
+
+details p{
+  margin:10px 0 0;
+}
+
+/* ========== CONTACT ========== */
+.contact-liste{
+  text-align:center;
+  font-size:17px;
+}
+
+.contact-liste p{
+  margin:8px 0;
+}
+
+.contact-liste a{
+  color:#1e90ff;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+/* ========== FOOTER ========== */
 footer{
   text-align:center;
   padding:20px;
@@ -51,28 +414,53 @@ footer{
   color:white;
 }
 
-/* CARTES PROJETS STYLE BANNIERE */
-.projet, .card {
-  background: white;
-  border-radius: 10px;
-  padding: 0; /* important: pas de padding pour que l'image colle */
-  margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  overflow: hidden; /* pour arrondir l'image */
+footer p{
+  margin:5px 0;
 }
 
-.projet img, .card img {
-  width: 100%;        /* Prend toute la largeur */
-  height: 160px;      /* Hauteur de bannière */
-  object-fit: cover;  /* Etire sans déformer */
-  display: block;
+footer a{
+  color:white;
 }
 
-/* Le texte en dessous de l'image */
-.projet h3, .projet p, .projet a {
-  padding: 15px 15px 5px 15px;
+/* ========== BOUTON WHATSAPP FLOTTANT ========== */
+.wa-flottant{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:58px;
+  height:58px;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  text-decoration:none;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+  z-index:200;
 }
-.projet a {
-  padding-bottom: 15px;
-  display: inline-block;
+
+/* ========== MOBILE ========== */
+@media (max-width:600px){
+  header h1{
+    font-size:28px;
+  }
+
+  section{
+    padding:35px 15px;
+  }
+
+  .menu{
+    justify-content:center;
+  }
+
+  .menu-links{
+    justify-content:center;
+    font-size:14px;
+  }
+
+  .btn{
+    padding:12px 20px;
+  }
 }
